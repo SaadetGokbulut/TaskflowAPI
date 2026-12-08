@@ -1,0 +1,158 @@
+{
+  "info": {
+    "name": "TaskFlow CRUD",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000"
+    },
+    {
+      "key": "taskId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Görev ekle",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/tasks",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Ödeme akışı regresyon testi\",\n  \"description\": \"Başarılı ve başarısız ödeme senaryolarını doğrula.\",\n  \"project\": \"Aralık Sürümü\",\n  \"assignee\": \"QA Ekibi\",\n  \"priority\": \"high\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Beklenen HTTP 201 ve yanıt\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const task = pm.response.json();",
+              "  pm.expect(task.id).to.be.a(\"string\");",
+              "  pm.expect(task.status).to.eql(\"pending\");",
+              "  pm.collectionVariables.set(\"taskId\", task.id);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Görevleri listele",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/tasks"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Beklenen HTTP 200 ve yanıt\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const tasks = pm.response.json();",
+              "  pm.expect(tasks.some(task => task.id === pm.collectionVariables.get(\"taskId\"))).to.be.true;",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Görev detayı",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/tasks/{{taskId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Beklenen HTTP 200 ve yanıt\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get(\"taskId\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Görevi güncelle",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/tasks/{{taskId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"in_progress\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Beklenen HTTP 200 ve yanıt\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().status).to.eql(\"in_progress\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Görevi sil",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/tasks/{{taskId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Beklenen HTTP 204 ve yanıt\", function () {",
+              "  pm.response.to.have.status(204);",
+              "  pm.expect(pm.response.text()).to.eql(\"\");",
+              "  pm.collectionVariables.unset(\"taskId\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
