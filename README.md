@@ -1,4 +1,4 @@
-# TaskFlow
+# TaskFlowAPI
 
 Sürüm hazırlığı yapan bir yazılım ekibi için görev yönetimi REST API'si.
 
