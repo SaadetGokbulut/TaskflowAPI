@@ -1,5 +1,6 @@
 const express = require('express')
 const tasks = require('./tasks')
+const reports = require('./reports')
 
 const app = express()
 
@@ -9,6 +10,7 @@ app.use((req, res, next) => {
 })
 app.use(express.json())
 app.use('/tasks', tasks)
+app.use('/reports', reports)
 app.use((req, res) => res.status(404).json({ error: 'Uç bulunamadı.' }))
 app.use((error, req, res, next) => {
   if (res.headersSent) return next(error)
