@@ -51,3 +51,18 @@ Oluştururken `title`, `project` ve `assignee` alanlarına boş olmayan metin ya
 ### 5. Görev silme — `204 No Content`
 
 ![Postman görev silme testi](postman/screenshots/5-sil.png)
+
+## Ek test sonuçları 
+
+Ek testlerin ekran görüntüleri [Postman ekran görüntüleri klasöründe](postman/screenshots/) yer alır.
+
+| Test | HTTP yanıtı | Gözlenen sonuç |
+|---|---|---|
+| Durum ve öncelik filtresi | `200 OK` | `pending` durumundaki yüksek öncelikli görev listelendi. |
+| Görev arama | `200 OK` | `ödeme` araması ilgili görevi döndürdü. |
+| Sorumluya göre listeleme | `200 OK` | QA Ekibi’ne atanmış görev döndü. |
+| Sayfalama ve sıralama | `200 OK` | İlk sayfada yalnızca en yeni görev döndü. |
+| Genel rapor | `200 OK` | 2 toplam, 2 bekleyen, 0 devam eden ve 0 tamamlanan görev gösterildi. |
+| Bekleyen görev raporu | `200 OK` | Bekleyen görev sayısı 2 döndü. |
+| Tamamlanan görev raporu | `200 OK` | Tamamlanan görev sayısı 0 döndü. |
+| Geçersiz öncelik doğrulaması | `400 Bad Request` | `urgent` önceliği reddedildi ve hata mesajı döndü. |
