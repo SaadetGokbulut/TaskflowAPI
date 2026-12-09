@@ -30,3 +30,24 @@ Oluştururken `title`, `project` ve `assignee` alanlarına boş olmayan metin ya
 1. Sunucuyu başlatın ve `postman/TaskFlow.postman_collection.json` dosyasını Postman'a aktarın.
 2. Koleksiyondaki beş isteği sırayla çalıştırın. Görev ekleme isteği, yeni görevin kimliğini `taskId` değişkenine otomatik kaydeder. Detay, güncelleme ve silme istekleri bu kimliği kullanır.
 3. Beş işlemin test ekran görüntüleri `postman/screenshots/` klasöründe yer alır. Silme isteği `204 No Content` döndürür ve yanıt gövdesi boştur.
+## Postman test ekran görüntüleri
+
+### 1. Görev ekleme — `201 Created`
+
+![Postman görev ekleme testi](postman/screenshots/1-ekle.png)
+
+### 2. Görevleri listeleme — `200 OK`
+
+![Postman görev listeleme testi](postman/screenshots/2-listele.png)
+
+### 3. Görev detayı — `200 OK`
+
+![Postman görev detayı testi](postman/screenshots/3-detay.png)
+
+### 4. Görev güncelleme — `200 OK`
+
+![Postman görev güncelleme testi](postman/screenshots/4-guncelle.png)
+
+### 5. Görev silme — `204 No Content`
+
+![Postman görev silme testi](postman/screenshots/5-sil.png)
